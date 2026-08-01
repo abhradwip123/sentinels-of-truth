@@ -1,0 +1,23 @@
+# Virtual environment
+.venv/
+venv/
+
+# API keys
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# Python cache folders
+.pytest_cache/
+
+# IDE files
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
