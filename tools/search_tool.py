@@ -13,7 +13,23 @@ def search_web(claim: str) -> list:
     Search the web using Tavily and return useful result details.
     """
 
-    api_key = os.getenv("TAVILY_API_KEY")
+    try:
+        import streamlit as st
+
+        api_key = os.getenv(
+            "TAVILY_API_KEY"
+        )
+
+        if not api_key:
+            api_key = st.secrets.get(
+                "TAVILY_API_KEY"
+            )
+
+    except Exception:
+
+        api_key = os.getenv(
+            "TAVILY_API_KEY"
+        )
 
     if not api_key:
         raise ValueError(

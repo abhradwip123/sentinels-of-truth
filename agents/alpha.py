@@ -49,7 +49,23 @@ Content:
 """
 
     # Step 3: Get the Gemini API key
-    api_key = os.getenv("GEMINI_API_KEY")
+    try:
+        import streamlit as st
+
+        api_key = os.getenv(
+            "GEMINI_API_KEY"
+        )
+
+        if not api_key:
+            api_key = st.secrets.get(
+                "GEMINI_API_KEY"
+            )
+
+    except Exception:
+
+        api_key = os.getenv(
+            "GEMINI_API_KEY"
+        )
 
     if not api_key:
         return {
