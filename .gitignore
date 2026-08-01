@@ -21,3 +21,6 @@ __pycache__/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local ChromaDB files
+data/chroma_db/
